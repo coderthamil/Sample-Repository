@@ -1,0 +1,176 @@
+import math
+import random
+from typing import List, Dict, Any, Union # Essential for Type Hinting
+from dataclasses import dataclass # For simple, data-holding classes
+
+# --- SECTION 1: CORE DATA TYPES AND FLOW CONTROL ---
+
+def section_1_core_concepts():
+    print("=" * 50)
+    print("--- SECTION 1: CORE DATA TYPES AND FLOW CONTROL ---")
+    print("=" * 50)
+
+    # 1. Variables & Dynamic Typing
+    item_count: int = 42
+    price: float = 19.99
+    user_name: str = "Zeus"
+    is_logged_in: bool = True
+    print(f"1. Variables: Count={item_count}, Price={price}, Type of Price={type(price).__name__}")
+    
+    # 2. Lists (Ordered, Changeable)
+    customer_orders: List[str] = ["Laptop", "Mouse", "Monitor", "Laptop"]
+    customer_orders[1] = "Keyboard"
+    print(f"2. List Modification: {customer_orders}")
+
+    # 3. Dictionaries (Key-Value Pairs)
+    user_profile: Dict[str, Union[int, bool, str]] = {
+        "user_id": 101,
+        "email": "user@corp.com",
+        "is_active": is_logged_in
+    }
+    user_profile["is_active"] = False
+    print(f"3. Dict Keys: {list(user_profile.keys())}, Active Status: {user_profile['is_active']}")
+
+    # 4. Conditional Statements (if/elif/else)
+    spend = 150
+    tier = "Base"
+    if spend >= 200:
+        tier = "Gold"
+    elif spend >= 100:
+        tier = "Silver"
+    print(f"4. Conditional Check: Spend=${spend}, Tier={tier}")
+    
+    # 5. For Loop (Iteration with enumerate for index access)
+    print("5. For Loop:")
+    for index, item in enumerate(customer_orders):
+        print(f"  - Item {index}: {item}")
+
+    # 6. While Loop
+    temp = 20
+    print("6. While Loop (Sensor Polling):")
+    while temp < 22:
+        print(f"  - Current temp: {temp}")
+        temp += 1 # Critical: avoids infinite loop
+    print("  - Target temperature reached.")
+
+
+# --- SECTION 2: FUNCTIONS, EXCEPTIONS, AND I/O ---
+
+def calculate_tax(amount: float, rate: float = 0.10) -> float:
+    """7. Function: Calculates tax on a given amount."""
+    return amount * rate
+
+def section_2_functions_io_errors():
+    print("=" * 50)
+    print("--- SECTION 2: FUNCTIONS, EXCEPTIONS, AND I/O ---")
+    print("=" * 50)
+    
+    # 7. Functions
+    tax = calculate_tax(350.50)
+    print(f"7. Function Result: Calculated Tax = ${tax:.2f}")
+
+    # 8. Error Handling (try/except)
+    def safe_divide(a, b):
+        try:
+            return a / b
+        except ZeroDivisionError:
+            return "ERROR: Division by zero."
+        except TypeError as e:
+            return f"ERROR: Invalid types ({e})"
+    
+    print(f"8. Error Handling 10/0: {safe_divide(10, 0)}")
+    print(f"8. Error Handling 10/'2': {safe_divide(10, '2')}")
+
+    # 9. Reading and Writing Files (I/O)
+    file_name = "report_data.txt"
+    try:
+        # 'w' mode (write)
+        with open(file_name, 'w') as f:
+            f.write("Report generated successfully.\n")
+            f.write(f"Random Check Value: {random.randint(100, 999)}\n")
+
+        # 'r' mode (read)
+        with open(file_name, 'r') as f:
+            content = f.read().strip()
+            print(f"9. File I/O Content:\n{content}")
+            
+    except Exception as e:
+        print(f"9. File Operation Failed: {e}")
+
+
+# --- SECTION 3: OBJECT-ORIENTED PROGRAMMING (OOP) ---
+
+# 10. Base Class and Constructor (__init__)
+class Asset:
+    def __init__(self, asset_id: int, name: str):
+        self.asset_id = asset_id     # Instance Attribute
+        self.name = name           # Instance Attribute
+
+    def display_info(self) -> str:
+        """Instance Method: uses self to access data."""
+        return f"Asset ID: {self.asset_id}, Name: {self.name}"
+
+# 11. Inheritance
+class Vehicle(Asset):
+    def __init__(self, asset_id: int, name: str, mileage: float):
+        super().__init__(asset_id, name) # Calls Parent (Asset) constructor
+        self.mileage = mileage
+
+    # Polymorphism: Overriding the parent method
+    def display_info(self) -> str:
+        base_info = super().display_info()
+        return f"{base_info}, Mileage: {self.mileage} MPG"
+    
+def section_3_oop():
+    print("=" * 50)
+    print("--- SECTION 3: OBJECT-ORIENTED PROGRAMMING (OOP) ---")
+    print("=" * 50)
+
+    # Create Base Object
+    a1 = Asset(asset_id=500, name="Office Desk")
+    print(f"10. Base Object: {a1.display_info()}")
+    
+    # Create Child Object
+    v1 = Vehicle(asset_id=10, name="Truck", mileage=15.5)
+    print(f"11. Child Object: {v1.display_info()}")
+
+
+# --- SECTION 4: INTERMEDIATE CONCEPTS (Modern Python) ---
+
+# Example of Pydantic-like data class for type-safe data
+@dataclass
+class User:
+    """A clean, modern way to define a data structure (useful for FastAPI)."""
+    user_id: int
+    username: str
+    is_admin: bool = False # Default value
+
+def calculate_geometry(radius: Union[int, float]) -> float:
+    """12. Modules (math) and Type Hinting (Union)"""
+    # math module used for pi
+    return math.pi * (radius ** 2)
+
+def section_4_intermediate():
+    print("=" * 50)
+    print("--- SECTION 4: INTERMEDIATE CONCEPTS ---")
+    print("=" * 50)
+    
+    # Type Hinting and Modules
+    area = calculate_geometry(5)
+    print(f"12. Module Usage (math): Circle Area = {area:.2f}")
+
+    # Data Classes (Modern structure)
+    admin = User(user_id=99, username="AdminUser", is_admin=True)
+    regular = User(user_id=1, username="Guest")
+    print(f"   Data Class: {admin.username} is Admin: {admin.is_admin}")
+    print(f"   Data Class: {regular.username} is Admin: {regular.is_admin}")
+
+# ----------------------------------------------------------------------
+# --- MAIN PROGRAM EXECUTION ---
+# ----------------------------------------------------------------------
+
+if __name__ == "__main__":
+    section_1_core_concepts()
+    section_2_functions_io_errors()
+    section_3_oop()
+    section_4_intermediate()
